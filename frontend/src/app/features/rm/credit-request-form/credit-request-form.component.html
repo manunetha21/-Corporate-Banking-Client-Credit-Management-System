@@ -1,0 +1,77 @@
+<div class="credit-request-form-container">
+  <div class="page-header">
+    <h1>Create Credit Request</h1>
+    <div class="breadcrumb">
+      <a routerLink="/rm">Dashboard</a>
+      <mat-icon>chevron_right</mat-icon>
+      <a routerLink="/rm/credit-requests">Credit Requests</a>
+      <mat-icon>chevron_right</mat-icon>
+      <span>New Request</span>
+    </div>
+  </div>
+  
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Create New Credit Request</mat-card-title>
+      <mat-card-subtitle>Submit a credit request for one of your corporate clients</mat-card-subtitle>
+    </mat-card-header>
+    
+    <mat-card-content>
+      <form [formGroup]="creditRequestForm" (ngSubmit)="onSubmit()">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Select Client</mat-label>
+          <mat-select formControlName="clientId" placeholder="Choose a client">
+            <mat-option *ngFor="let client of clients" [value]="client.id">
+              {{ client.companyName }}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="creditRequestForm.get('clientId')?.hasError('required')">
+            Client is required
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Request Amount (USD)</mat-label>
+          <input matInput type="number" formControlName="requestAmount" placeholder="Enter amount">
+          <mat-error *ngIf="creditRequestForm.get('requestAmount')?.hasError('required')">
+            Amount is required
+          </mat-error>
+          <mat-error *ngIf="creditRequestForm.get('requestAmount')?.hasError('min')">
+            Amount must be greater than 0
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Tenure (Months)</mat-label>
+          <input matInput type="number" formControlName="tenureMonths" placeholder="Enter tenure in months">
+          <mat-error *ngIf="creditRequestForm.get('tenureMonths')?.hasError('required')">
+            Tenure is required
+          </mat-error>
+          <mat-error *ngIf="creditRequestForm.get('tenureMonths')?.hasError('min')">
+            Tenure must be greater than 0
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Purpose</mat-label>
+          <textarea matInput formControlName="purpose" placeholder="Enter purpose of credit" rows="4"></textarea>
+          <mat-error *ngIf="creditRequestForm.get('purpose')?.hasError('required')">
+            Purpose is required
+          </mat-error>
+        </mat-form-field>
+
+        <div *ngIf="errorMessage" class="error-message">
+          {{ errorMessage }}
+        </div>
+
+        <div class="form-actions">
+          <button mat-raised-button type="button" (click)="onCancel()">Cancel</button>
+          <button mat-raised-button color="primary" type="submit" [disabled]="loading || creditRequestForm.invalid">
+            <span *ngIf="!loading">Submit Request</span>
+            <mat-spinner *ngIf="loading" diameter="20"></mat-spinner>
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

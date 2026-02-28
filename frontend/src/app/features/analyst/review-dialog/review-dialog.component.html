@@ -1,0 +1,40 @@
+<h2 mat-dialog-title>Review Credit Request</h2>
+
+<mat-dialog-content>
+  <div class="request-details">
+    <p><strong>Amount:</strong> {{ data.requestAmount | currency:'USD':'symbol':'1.2-2' }}</p>
+    <p><strong>Tenure:</strong> {{ data.tenureMonths }} months</p>
+    <p><strong>Purpose:</strong> {{ data.purpose }}</p>
+  </div>
+
+  <form [formGroup]="reviewForm">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Status</mat-label>
+      <mat-select formControlName="status">
+        <mat-option *ngFor="let status of statuses" [value]="status.value">
+          {{ status.label }}
+        </mat-option>
+      </mat-select>
+      <mat-error *ngIf="reviewForm.get('status')?.hasError('required')">
+        Status is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Remarks</mat-label>
+      <textarea matInput formControlName="remarks" placeholder="Enter your remarks" rows="4"></textarea>
+    </mat-form-field>
+
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="loading || reviewForm.invalid">
+    <span *ngIf="!loading">Submit</span>
+    <mat-spinner *ngIf="loading" diameter="20"></mat-spinner>
+  </button>
+</mat-dialog-actions>

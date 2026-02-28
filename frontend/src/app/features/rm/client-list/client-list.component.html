@@ -1,0 +1,100 @@
+<div class="client-list-container">
+  <div class="page-header">
+    <h1>Client Management</h1>
+    <div class="breadcrumb">
+      <a routerLink="/rm">Dashboard</a>
+      <mat-icon>chevron_right</mat-icon>
+      <span>Clients</span>
+    </div>
+  </div>
+  
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Corporate Clients</mat-card-title>
+      <mat-card-subtitle>Manage and track your corporate client portfolio</mat-card-subtitle>
+    </mat-card-header>
+    
+    <mat-card-content>
+      <div class="actions-bar">
+        <form [formGroup]="searchForm" class="search-form">
+          <mat-form-field appearance="outline">
+            <mat-label>Company Name</mat-label>
+            <input matInput formControlName="companyName" placeholder="Search by name">
+          </mat-form-field>
+          
+          <mat-form-field appearance="outline">
+            <mat-label>Industry</mat-label>
+            <input matInput formControlName="industry" placeholder="Search by industry">
+          </mat-form-field>
+          
+          <div class="search-actions">
+            <button mat-raised-button color="primary" (click)="onSearch()">
+              <mat-icon>search</mat-icon>
+              Search
+            </button>
+            <button mat-raised-button (click)="onClear()">
+              <mat-icon>clear</mat-icon>
+              Clear
+            </button>
+          </div>
+        </form>
+        
+        <button mat-raised-button color="primary" (click)="createClient()">
+          <mat-icon>add</mat-icon>
+          Add Client
+        </button>
+      </div>
+
+      <div *ngIf="loading" class="loading-container">
+        <mat-spinner></mat-spinner>
+      </div>
+
+      <div *ngIf="!loading" class="table-container">
+        <table mat-table [dataSource]="clients" class="mat-elevation-z2">
+          <ng-container matColumnDef="companyName">
+            <th mat-header-cell *matHeaderCellDef>Company Name</th>
+            <td mat-cell *matCellDef="let client">{{ client.companyName }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="industry">
+            <th mat-header-cell *matHeaderCellDef>Industry</th>
+            <td mat-cell *matCellDef="let client">{{ client.industry }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="annualTurnover">
+            <th mat-header-cell *matHeaderCellDef>Annual Turnover</th>
+            <td mat-cell *matCellDef="let client">{{ client.annualTurnover | currency:'USD':'symbol':'1.2-2' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="primaryContact">
+            <th mat-header-cell *matHeaderCellDef>Primary Contact</th>
+            <td mat-cell *matCellDef="let client">
+              {{ client.primaryContact.name }}<br>
+              <small>{{ client.primaryContact.email }}</small>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef>Actions</th>
+            <td mat-cell *matCellDef="let client">
+              <button mat-icon-button color="primary" (click)="editClient(client.id)" matTooltip="Edit">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button mat-icon-button color="accent" (click)="createCreditRequest(client.id)" matTooltip="Create Credit Request">
+                <mat-icon>request_quote</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+        
+        <div *ngIf="clients.length === 0" class="no-data">
+          <h3>No Clients Found</h3>
+          <p>Get started by adding your first corporate client to the system.</p>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

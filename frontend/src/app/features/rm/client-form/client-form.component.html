@@ -1,0 +1,111 @@
+<div class="client-form-container">
+  <div class="page-header">
+    <h1>{{ isEditMode ? 'Edit Client' : 'Add New Client' }}</h1>
+    <div class="breadcrumb">
+      <a routerLink="/rm">Dashboard</a>
+      <mat-icon>chevron_right</mat-icon>
+      <a routerLink="/rm/clients">Clients</a>
+      <mat-icon>chevron_right</mat-icon>
+      <span>{{ isEditMode ? 'Edit' : 'New' }}</span>
+    </div>
+  </div>
+  
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>{{ isEditMode ? 'Edit Client Information' : 'Add New Corporate Client' }}</mat-card-title>
+      <mat-card-subtitle>{{ isEditMode ? 'Update client details and information' : 'Enter client details to onboard a new corporate client' }}</mat-card-subtitle>
+    </mat-card-header>
+    
+    <mat-card-content>
+      <form [formGroup]="clientForm" (ngSubmit)="onSubmit()">
+        <div class="form-section">
+          <h3>Company Information</h3>
+          
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Company Name</mat-label>
+            <input matInput formControlName="companyName" placeholder="Enter company name">
+            <mat-error *ngIf="clientForm.get('companyName')?.hasError('required')">
+              Company name is required
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Industry</mat-label>
+            <input matInput formControlName="industry" placeholder="e.g., Manufacturing, IT, Retail">
+            <mat-error *ngIf="clientForm.get('industry')?.hasError('required')">
+              Industry is required
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Address</mat-label>
+            <textarea matInput formControlName="address" placeholder="Enter complete address" rows="3"></textarea>
+            <mat-error *ngIf="clientForm.get('address')?.hasError('required')">
+              Address is required
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Annual Turnover (USD)</mat-label>
+            <input matInput type="number" formControlName="annualTurnover" placeholder="Enter annual turnover">
+            <mat-error *ngIf="clientForm.get('annualTurnover')?.hasError('required')">
+              Annual turnover is required
+            </mat-error>
+            <mat-error *ngIf="clientForm.get('annualTurnover')?.hasError('min')">
+              Annual turnover must be positive
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-section" formGroupName="primaryContact">
+          <h3>Primary Contact</h3>
+          
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Contact Name</mat-label>
+            <input matInput formControlName="name" placeholder="Enter contact name">
+            <mat-error *ngIf="clientForm.get('primaryContact.name')?.hasError('required')">
+              Contact name is required
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Contact Email</mat-label>
+            <input matInput type="email" formControlName="email" placeholder="contact@company.com">
+            <mat-error *ngIf="clientForm.get('primaryContact.email')?.hasError('required')">
+              Contact email is required
+            </mat-error>
+            <mat-error *ngIf="clientForm.get('primaryContact.email')?.hasError('email')">
+              Please enter a valid email
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Contact Phone</mat-label>
+            <input matInput formControlName="phone" placeholder="Enter phone number">
+            <mat-error *ngIf="clientForm.get('primaryContact.phone')?.hasError('required')">
+              Contact phone is required
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-section">
+          <mat-checkbox formControlName="documentsSubmitted">
+            All documents submitted
+          </mat-checkbox>
+        </div>
+
+        <div *ngIf="errorMessage" class="error-message">
+          {{ errorMessage }}
+        </div>
+
+        <div class="form-actions">
+          <button mat-raised-button type="button" (click)="onCancel()">Cancel</button>
+          <button mat-raised-button color="primary" type="submit" [disabled]="loading || clientForm.invalid">
+            <span *ngIf="!loading">{{ isEditMode ? 'Update' : 'Create' }}</span>
+            <mat-spinner *ngIf="loading" diameter="20"></mat-spinner>
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

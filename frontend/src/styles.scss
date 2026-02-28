@@ -1,0 +1,1482 @@
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+//@import '@angular/material/theming';
+
+// Custom color palette for corporate banking
+/*$primary-palette: (
+  50: #e3f2fd,
+  100: #bbdefb,
+  200: #90caf9,
+  300: #64b5f6,
+  400: #42a5f5,
+  500: #2196f3,
+  600: #1e88e5,
+  700: #1976d2,
+  800: #1565c0,
+  900: #0d47a1,
+  A100: #82b1ff,
+  A200: #448aff,
+  A400: #2979ff,
+  A700: #2962ff,
+  contrast: (
+    50: rgba(black, 0.87),
+    100: rgba(black, 0.87),
+    200: rgba(black, 0.87),
+    300: rgba(black, 0.87),
+    400: rgba(black, 0.87),
+    500: white,
+    600: white,
+    700: white,
+    800: white,
+    900: white,
+    A100: rgba(black, 0.87),
+    A200: white,
+    A400: white,
+    A700: white,
+  )
+);
+
+$accent-palette: (
+  50: #e0f7fa,
+  100: #b2ebf2,
+  200: #80deea,
+  300: #4dd0e1,
+  400: #26c6da,
+  500: #00bcd4,
+  600: #00acc1,
+  700: #0097a7,
+  800: #00838f,
+  900: #006064,
+  A100: #84ffff,
+  A200: #18ffff,
+  A400: #00e5ff,
+  A700: #00b8d4,
+  contrast: (
+    50: rgba(black, 0.87),
+    100: rgba(black, 0.87),
+    200: rgba(black, 0.87),
+    300: rgba(black, 0.87),
+    400: rgba(black, 0.87),
+    500: white,
+    600: white,
+    700: white,
+    800: white,
+    900: white,
+    A100: rgba(black, 0.87),
+    A200: rgba(black, 0.87),
+    A400: rgba(black, 0.87),
+    A700: white,
+  )
+);*/
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  background: var(--bank-gray-50);
+  background-attachment: fixed;
+  color: var(--bank-gray-800);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 14px;
+  scroll-behavior: smooth;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+// Smooth scrolling
+html {
+  scroll-behavior: smooth;
+}
+
+// Selection styling - Enterprise Banking
+::selection {
+  background-color: rgba(0, 51, 102, 0.2);
+  color: var(--bank-gray-900);
+}
+
+::-moz-selection {
+  background-color: rgba(0, 51, 102, 0.2);
+  color: var(--bank-gray-900);
+}
+
+// Enterprise Banking Portal Design System
+// Inspired by HDFC, JPMorgan Chase, ICICI Corporate Banking
+:root {
+  // Primary Colors - Deep Navy Blue (Enterprise Banking Standard)
+  --bank-primary: #003366;
+  --bank-primary-light: #004d99;
+  --bank-primary-dark: #001f3d;
+  --bank-primary-accent: #0052cc;
+  
+  // Secondary Colors - Professional Grays & Gold Accents
+  --bank-secondary: #1a365d;
+  --bank-accent: #d4af37; // Gold accent for premium feel
+  --bank-accent-light: #f4e4a6;
+  
+  // Status Colors - Professional & Trustworthy
+  --bank-success: #006644;
+  --bank-success-light: #e6f5f0;
+  --bank-warning: #cc6600;
+  --bank-warning-light: #fff4e6;
+  --bank-error: #cc0000;
+  --bank-error-light: #ffe6e6;
+  --bank-info: #0066cc;
+  --bank-info-light: #e6f2ff;
+  
+  // Neutral Grays - Professional Palette
+  --bank-gray-50: #f7f9fc;
+  --bank-gray-100: #edf1f7;
+  --bank-gray-200: #e2e8f0;
+  --bank-gray-300: #cbd5e0;
+  --bank-gray-400: #a0aec0;
+  --bank-gray-500: #718096;
+  --bank-gray-600: #4a5568;
+  --bank-gray-700: #2d3748;
+  --bank-gray-800: #1a202c;
+  --bank-gray-900: #0d1117;
+  
+  // Base Colors
+  --bank-white: #ffffff;
+  --bank-off-white: #fafbfc;
+  
+  // Shadows - Subtle & Professional
+  --bank-shadow-sm: 0 1px 2px 0 rgba(0, 51, 102, 0.05);
+  --bank-shadow: 0 1px 3px 0 rgba(0, 51, 102, 0.1), 0 1px 2px 0 rgba(0, 51, 102, 0.06);
+  --bank-shadow-md: 0 4px 6px -1px rgba(0, 51, 102, 0.1), 0 2px 4px -1px rgba(0, 51, 102, 0.06);
+  --bank-shadow-lg: 0 10px 15px -3px rgba(0, 51, 102, 0.1), 0 4px 6px -2px rgba(0, 51, 102, 0.05);
+  --bank-shadow-xl: 0 20px 25px -5px rgba(0, 51, 102, 0.1), 0 10px 10px -5px rgba(0, 51, 102, 0.04);
+  
+  // Border Radius - Professional & Consistent
+  --bank-radius-sm: 4px;
+  --bank-radius: 6px;
+  --bank-radius-md: 8px;
+  --bank-radius-lg: 12px;
+  --bank-radius-xl: 16px;
+}
+
+// Enterprise Banking Typography - Professional & Hierarchical
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 0.75em;
+  color: var(--bank-gray-900);
+  letter-spacing: -0.02em;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+h1 { 
+  font-size: 32px; 
+  font-weight: 700; 
+  color: var(--bank-primary);
+  letter-spacing: -0.03em;
+}
+
+h2 { 
+  font-size: 28px; 
+  font-weight: 700; 
+  color: var(--bank-gray-900);
+}
+
+h3 { 
+  font-size: 24px; 
+  font-weight: 600; 
+  color: var(--bank-gray-800);
+}
+
+h4 { 
+  font-size: 20px; 
+  font-weight: 600; 
+  color: var(--bank-gray-800);
+}
+
+h5 { 
+  font-size: 18px; 
+  font-weight: 600; 
+  color: var(--bank-gray-700);
+}
+
+h6 { 
+  font-size: 16px; 
+  font-weight: 600; 
+  color: var(--bank-gray-700);
+}
+
+// Utility classes
+.full-width {
+  width: 100%;
+}
+
+.mat-mdc-form-field {
+  width: 100%;
+}
+
+// Enterprise Banking Messages - Professional & Clear
+.error-message {
+  color: var(--bank-error);
+  font-size: 13px;
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  background: var(--bank-error-light);
+  border-left: 3px solid var(--bank-error);
+  border-radius: var(--bank-radius);
+  font-weight: 500;
+  box-shadow: var(--bank-shadow-sm);
+  animation: slideInRight 0.3s ease-out;
+  
+  &::before {
+    content: '⚠';
+    font-size: 18px;
+    font-weight: bold;
+    flex-shrink: 0;
+  }
+}
+
+.success-message {
+  color: var(--bank-success);
+  font-size: 13px;
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  background: var(--bank-success-light);
+  border-left: 3px solid var(--bank-success);
+  border-radius: var(--bank-radius);
+  font-weight: 500;
+  box-shadow: var(--bank-shadow-sm);
+  animation: slideInRight 0.3s ease-out;
+  
+  &::before {
+    content: '✓';
+    font-size: 18px;
+    font-weight: bold;
+    flex-shrink: 0;
+  }
+}
+
+.info-message {
+  color: var(--bank-info);
+  font-size: 13px;
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  background: var(--bank-info-light);
+  border-left: 3px solid var(--bank-info);
+  border-radius: var(--bank-radius);
+  font-weight: 500;
+  box-shadow: var(--bank-shadow-sm);
+  animation: slideInRight 0.3s ease-out;
+  
+  &::before {
+    content: 'ℹ';
+    font-size: 18px;
+    font-weight: bold;
+    flex-shrink: 0;
+  }
+}
+
+// Enterprise Banking Cards - Clean & Professional
+mat-card {
+  border-radius: var(--bank-radius-md) !important;
+  box-shadow: var(--bank-shadow) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: var(--bank-white) !important;
+  border: 1px solid var(--bank-gray-200);
+  overflow: hidden;
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--bank-primary), var(--bank-primary-accent));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  &:hover {
+    box-shadow: var(--bank-shadow-md) !important;
+    transform: translateY(-1px);
+    border-color: var(--bank-gray-300);
+    
+    &::before {
+      opacity: 1;
+    }
+  }
+}
+
+mat-card-header {
+  padding: 24px 32px 20px 32px !important;
+  background: var(--bank-off-white);
+  margin: -16px -16px 0 -16px !important;
+  border-radius: var(--bank-radius-md) var(--bank-radius-md) 0 0;
+  border-bottom: 1px solid var(--bank-gray-200);
+  position: relative;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 32px;
+    right: 32px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--bank-primary), var(--bank-primary-accent));
+    border-radius: 2px;
+  }
+  
+  mat-card-title {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--bank-primary);
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 4px;
+    
+    &::before {
+      content: '';
+      width: 4px;
+      height: 24px;
+      background: var(--bank-primary);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+  }
+  
+  mat-card-subtitle {
+    color: var(--bank-gray-600);
+    font-size: 13px;
+    margin-top: 6px;
+    font-weight: 400;
+    margin-left: 16px;
+    letter-spacing: 0.01em;
+  }
+}
+
+mat-card-content {
+  padding: 28px 32px !important;
+}
+
+// Enterprise Banking Buttons - Professional & Trustworthy
+.mat-mdc-raised-button,
+.mat-mdc-button {
+  border-radius: var(--bank-radius) !important;
+  text-transform: none !important;
+  font-weight: 500 !important;
+  padding: 10px 24px !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  letter-spacing: 0.02em;
+  font-size: 14px;
+  box-shadow: var(--bank-shadow-sm) !important;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid transparent;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    transform: translate(-50%, -50%);
+    transition: width 0.4s, height 0.4s;
+  }
+  
+  &:active::before {
+    width: 300px;
+    height: 300px;
+  }
+  
+  &[color="primary"] {
+    background: var(--bank-primary) !important;
+    color: white !important;
+    border-color: var(--bank-primary-dark) !important;
+    
+    &:hover:not([disabled]) {
+      background: var(--bank-primary-dark) !important;
+      box-shadow: var(--bank-shadow-md) !important;
+      transform: translateY(-1px);
+    }
+    
+    &:active:not([disabled]) {
+      transform: translateY(0);
+      box-shadow: var(--bank-shadow-sm) !important;
+    }
+    
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      background: var(--bank-gray-400) !important;
+    }
+  }
+  
+  &:hover:not([disabled]) {
+    transform: translateY(-1px);
+    box-shadow: var(--bank-shadow-md) !important;
+  }
+  
+  &:active:not([disabled]) {
+    transform: translateY(0);
+  }
+  
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+  }
+  
+  mat-icon {
+    margin-right: 8px;
+    vertical-align: middle;
+    transition: transform 0.2s ease;
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+  
+  &:hover:not([disabled]) mat-icon {
+    transform: scale(1.05);
+  }
+}
+
+// Icon button enhancements
+.mat-mdc-icon-button {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  border-radius: 8px !important;
+  
+  &:hover:not([disabled]) {
+    background-color: rgba(99, 102, 241, 0.1) !important;
+    transform: scale(1.1) rotate(5deg);
+  }
+  
+  &:active:not([disabled]) {
+    transform: scale(0.95);
+  }
+}
+
+// Enterprise Banking Tables - Clean & Professional
+.mat-mdc-table {
+  border-radius: var(--bank-radius-md);
+  overflow: hidden;
+  border: 1px solid var(--bank-gray-200);
+  box-shadow: var(--bank-shadow-sm);
+  background: var(--bank-white);
+  
+  th {
+    background: var(--bank-gray-50);
+    font-weight: 600;
+    color: var(--bank-gray-700);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 16px 24px !important;
+    border-bottom: 2px solid var(--bank-gray-200);
+    position: relative;
+    white-space: nowrap;
+    user-select: none;
+    cursor: default;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--bank-primary);
+      opacity: 0.5;
+    }
+    
+    &:hover {
+      background: var(--bank-gray-100);
+    }
+  }
+  
+  td {
+    font-size: 14px;
+    padding: 16px 24px !important;
+    border-bottom: 1px solid var(--bank-gray-100);
+    color: var(--bank-gray-700);
+    font-weight: 400;
+    vertical-align: middle;
+    transition: all 0.2s ease;
+  }
+  
+  tr {
+    transition: all 0.2s ease;
+    cursor: pointer;
+    
+    &:hover {
+      background-color: var(--bank-gray-50);
+      box-shadow: inset 3px 0 0 var(--bank-primary);
+      
+      td {
+        color: var(--bank-gray-900);
+      }
+    }
+    
+    &:active {
+      background-color: var(--bank-gray-100);
+      box-shadow: inset 3px 0 0 var(--bank-primary-dark);
+    }
+    
+    &:last-child td {
+      border-bottom: none;
+    }
+  }
+  
+  // Alternating row colors for better readability
+  tr:nth-child(even) {
+    background-color: var(--bank-off-white);
+    
+    &:hover {
+      background-color: var(--bank-gray-50);
+    }
+  }
+  
+  // Focus state for accessibility
+  tr:focus-within {
+    outline: 2px solid var(--bank-primary);
+    outline-offset: -2px;
+  }
+}
+
+// Enterprise Banking Form Fields - Professional & Clean
+.mat-mdc-form-field {
+  margin-bottom: 20px;
+  
+  .mat-mdc-text-field-wrapper {
+    border-radius: var(--bank-radius);
+    background-color: var(--bank-white);
+    border: 1px solid var(--bank-gray-300);
+    transition: all 0.2s ease;
+    
+    &:hover {
+      border-color: var(--bank-gray-400);
+      box-shadow: var(--bank-shadow-sm);
+    }
+  }
+  
+  &.mat-focused .mat-mdc-text-field-wrapper {
+    border-color: var(--bank-primary);
+    box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.08);
+  }
+  
+  &.mat-form-field-invalid .mat-mdc-text-field-wrapper {
+    border-color: var(--bank-error);
+    
+    &:hover {
+      border-color: var(--bank-error);
+      box-shadow: 0 0 0 3px rgba(204, 0, 0, 0.08);
+    }
+  }
+  
+  &.mat-form-field-invalid.mat-focused .mat-mdc-text-field-wrapper {
+    border-color: var(--bank-error);
+    box-shadow: 0 0 0 3px rgba(204, 0, 0, 0.08);
+  }
+  
+  .mat-mdc-form-field-label {
+    color: var(--bank-gray-600);
+    font-weight: 500;
+    font-size: 14px;
+    transition: all 0.2s ease;
+  }
+  
+  &.mat-focused .mat-mdc-form-field-label {
+    color: var(--bank-primary);
+    font-weight: 500;
+  }
+  
+  &.mat-form-field-invalid .mat-mdc-form-field-label {
+    color: var(--bank-error);
+  }
+  
+  // Enhanced error messages
+  .mat-mdc-form-field-error {
+    color: var(--bank-error);
+  font-size: 12px;
+    font-weight: 500;
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    animation: slideInRight 0.3s ease-out;
+    
+    &::before {
+      content: '⚠';
+      font-size: 14px;
+    }
+  }
+  
+  // Success state
+  &.mat-form-field-valid .mat-mdc-text-field-wrapper {
+    border-color: var(--bank-success);
+    
+    &:hover {
+      border-color: var(--bank-success);
+      box-shadow: 0 0 0 3px rgba(0, 102, 68, 0.05);
+    }
+  }
+}
+
+// Enterprise Banking Toolbar - Professional & Trustworthy
+mat-toolbar {
+  background: var(--bank-primary) !important;
+  background-image: linear-gradient(180deg, var(--bank-primary) 0%, var(--bank-primary-dark) 100%) !important;
+  color: white !important;
+  box-shadow: 0 2px 8px rgba(0, 51, 102, 0.15), 0 1px 4px rgba(0, 51, 102, 0.1) !important;
+  z-index: 1000;
+  height: 70px !important;
+  padding: 0 40px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--bank-accent) 0%, rgba(212, 175, 55, 0.5) 100%);
+  }
+  
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  }
+  
+  span {
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    font-size: 16px;
+    color: white !important;
+  }
+  
+  .toolbar-brand {
+    span {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: white !important;
+    }
+    
+    .brand-icon {
+      color: var(--bank-accent);
+      filter: drop-shadow(0 2px 4px rgba(212, 175, 55, 0.3));
+    }
+  }
+  
+  .toolbar-actions {
+    * {
+      color: white !important;
+    }
+  }
+}
+
+// Enterprise Banking Sidenav - Professional Navigation
+mat-sidenav {
+  background: var(--bank-white) !important;
+  box-shadow: 2px 0 8px rgba(0, 51, 102, 0.08) !important;
+  border-right: 1px solid var(--bank-gray-200);
+  width: 260px !important;
+  
+  mat-nav-list {
+    padding: 20px 12px;
+    
+    a {
+      border-radius: var(--bank-radius);
+      margin: 2px 8px;
+      transition: all 0.2s ease;
+      color: var(--bank-primary);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 12px 16px !important;
+      position: relative;
+      display: flex;
+      align-items: center;
+      letter-spacing: 0.01em;
+      
+      span[matListItemTitle] {
+        color: var(--bank-primary);
+        font-weight: 600;
+      }
+      
+      mat-icon {
+        color: var(--bank-primary);
+        margin-right: 12px;
+        font-size: 22px;
+        width: 22px;
+        height: 22px;
+        transition: all 0.2s ease;
+      }
+      
+      &:hover {
+        background: rgba(0, 51, 102, 0.08);
+        color: var(--bank-primary-dark);
+        
+        span[matListItemTitle] {
+          color: var(--bank-primary-dark);
+        }
+        
+        mat-icon {
+          color: var(--bank-primary-dark);
+        }
+      }
+      
+      &.active {
+        background: var(--bank-primary);
+        color: var(--bank-white);
+        font-weight: 600;
+        box-shadow: var(--bank-shadow-sm);
+        border-left: 3px solid var(--bank-accent);
+        
+        span[matListItemTitle] {
+          color: var(--bank-white);
+        }
+        
+        mat-icon {
+          color: var(--bank-white);
+        }
+        
+        &::after {
+          content: '';
+          position: absolute;
+          right: 12px;
+          top: 50%;
+          transform: translateY(-50%);
+          width: 6px;
+          height: 6px;
+          background: var(--bank-accent);
+          border-radius: 50%;
+        }
+      }
+    }
+  }
+}
+
+// Enhanced Loading States
+mat-spinner {
+  margin: 20px auto;
+  
+  circle {
+    stroke: var(--bank-primary);
+    stroke-width: 4;
+  }
+}
+
+// Loading skeleton for better perceived performance
+.loading-skeleton {
+  background: linear-gradient(
+    90deg,
+    #f0f0f0 25%,
+    #e0e0e0 50%,
+    #f0f0f0 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+  height: 20px;
+  margin-bottom: 12px;
+  
+  &.skeleton-title {
+    height: 32px;
+    width: 60%;
+    margin-bottom: 16px;
+  }
+  
+  &.skeleton-text {
+    height: 16px;
+    width: 100%;
+    
+    &:nth-child(2) {
+      width: 80%;
+    }
+    
+    &:nth-child(3) {
+      width: 90%;
+    }
+  }
+  
+  &.skeleton-button {
+    height: 48px;
+    width: 140px;
+    border-radius: 8px;
+  }
+  
+  &.skeleton-card {
+    height: 200px;
+    border-radius: 12px;
+  }
+  
+  &.skeleton-table-row {
+    height: 60px;
+    margin-bottom: 8px;
+  }
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  gap: 20px;
+  
+  mat-spinner {
+    margin: 0;
+  }
+  
+  p {
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0;
+    animation: pulse 2s ease-in-out infinite;
+  }
+}
+
+// Enterprise Banking Chips - Professional Status Indicators
+mat-chip {
+  border-radius: var(--bank-radius-sm) !important;
+  font-weight: 600 !important;
+  font-size: 11px !important;
+  padding: 6px 12px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  box-shadow: var(--bank-shadow-sm);
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  
+  &[color="primary"] {
+    background: var(--bank-primary) !important;
+    color: white !important;
+    border: none;
+  }
+  
+  &[color="warn"] {
+    background: var(--bank-error) !important;
+    color: white !important;
+  }
+  
+  &[color="accent"] {
+    background: var(--bank-warning) !important;
+    color: white !important;
+  }
+  
+  &[color="success"] {
+    background: var(--bank-success) !important;
+    color: white !important;
+  }
+  
+  &[color="error"] {
+    background: var(--bank-error) !important;
+    color: white !important;
+  }
+  
+  &[color="warning"] {
+    background: var(--bank-warning) !important;
+    color: white !important;
+  }
+  
+  &[color="info"] {
+    background: var(--bank-info) !important;
+    color: white !important;
+  }
+  
+  &[highlighted] {
+    font-weight: 700;
+    box-shadow: var(--bank-shadow);
+  }
+}
+
+// Enhanced Animations & Transitions
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.slide-in-right {
+  animation: slideInRight 0.4s ease-out;
+}
+
+.scale-in {
+  animation: scaleIn 0.3s ease-out;
+}
+
+// Smooth page transitions
+router-outlet + * {
+  animation: fadeInUp 0.4s ease-out;
+}
+
+// Page header styles - Enterprise Banking
+.page-header {
+  margin-bottom: 32px;
+  animation: fadeInUp 0.4s ease-out;
+  
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--bank-primary);
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    
+    &::before {
+      content: '';
+      width: 4px;
+      height: 32px;
+      background: var(--bank-primary);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+  }
+  
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--bank-gray-600);
+    font-size: 14px;
+    margin-bottom: 0;
+    margin-left: 16px;
+    
+    a {
+      color: var(--bank-primary);
+      text-decoration: none;
+      transition: color 0.2s ease;
+      font-weight: 500;
+      
+      &:hover {
+        color: var(--bank-primary-dark);
+        text-decoration: underline;
+      }
+    }
+    
+    mat-icon {
+      font-size: 16px;
+      width: 16px;
+      height: 16px;
+      color: var(--bank-gray-400);
+    }
+  }
+}
+
+// Enhanced Dialog improvements - Enterprise Banking
+.mat-mdc-dialog-container {
+  border-radius: var(--bank-radius-lg) !important;
+  box-shadow: var(--bank-shadow-xl) !important;
+  animation: scaleIn 0.3s ease-out;
+  overflow: hidden;
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--bank-primary);
+  }
+  
+  .mat-mdc-dialog-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--bank-primary);
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--bank-gray-200);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    
+    &::before {
+      content: '';
+      width: 4px;
+      height: 28px;
+      background: var(--bank-primary);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+  }
+  
+  .mat-mdc-dialog-content {
+    padding: 24px !important;
+    animation: fadeInUp 0.4s ease-out;
+  }
+  
+  .mat-mdc-dialog-actions {
+    padding: 20px 24px !important;
+    border-top: 1px solid var(--bank-gray-200);
+    gap: 12px;
+    justify-content: flex-end;
+  }
+}
+
+// Enhanced Select improvements
+.mat-mdc-select-panel {
+  border-radius: 12px !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+  border: 1px solid #e2e8f0;
+  padding: 8px !important;
+  animation: fadeInUp 0.3s ease-out;
+  
+  .mat-mdc-option {
+    padding: 14px 18px !important;
+    transition: all 0.2s ease;
+    border-radius: 8px;
+    margin-bottom: 4px;
+    
+    &:hover {
+      background-color: #f8fafc;
+      transform: translateX(4px);
+    }
+    
+    &.mdc-list-item--selected {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(129, 140, 248, 0.08) 100%);
+      color: var(--bank-primary);
+      font-weight: 600;
+      
+      &::before {
+        content: '✓';
+        margin-right: 8px;
+        color: var(--bank-primary);
+        font-weight: bold;
+      }
+    }
+    
+    &:focus {
+      outline: 2px solid var(--bank-primary);
+      outline-offset: -2px;
+    }
+  }
+}
+
+// Enterprise Banking Statistics Cards
+.stat-card {
+  background: var(--bank-white);
+  border-radius: var(--bank-radius-md);
+  padding: 24px;
+  box-shadow: var(--bank-shadow-sm);
+  border: 1px solid var(--bank-gray-200);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--bank-primary);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  &:hover {
+    box-shadow: var(--bank-shadow-md);
+    transform: translateY(-2px);
+    border-color: var(--bank-gray-300);
+    
+    &::before {
+      opacity: 1;
+    }
+  }
+  
+  .stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--bank-radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    background: var(--bank-gray-50);
+    
+    mat-icon {
+      font-size: 28px;
+      width: 28px;
+      height: 28px;
+      color: var(--bank-primary);
+    }
+  }
+  
+  .stat-value {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--bank-gray-900);
+    margin-bottom: 4px;
+    line-height: 1.2;
+  }
+  
+  .stat-label {
+    font-size: 13px;
+    color: var(--bank-gray-600);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  
+  .stat-change {
+    margin-top: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    
+    &.positive {
+      color: var(--bank-success);
+    }
+    
+    &.negative {
+      color: var(--bank-error);
+    }
+  }
+  
+  // Color variants
+  &.stat-primary {
+    .stat-icon {
+      background: rgba(0, 51, 102, 0.1);
+      
+      mat-icon {
+        color: var(--bank-primary);
+      }
+    }
+    
+    &::before {
+      background: var(--bank-primary);
+    }
+  }
+  
+  &.stat-success {
+    .stat-icon {
+      background: var(--bank-success-light);
+      
+      mat-icon {
+        color: var(--bank-success);
+      }
+    }
+    
+    &::before {
+      background: var(--bank-success);
+    }
+  }
+  
+  &.stat-warning {
+    .stat-icon {
+      background: var(--bank-warning-light);
+      
+      mat-icon {
+        color: var(--bank-warning);
+      }
+    }
+    
+    &::before {
+      background: var(--bank-warning);
+    }
+  }
+  
+  &.stat-info {
+    .stat-icon {
+      background: var(--bank-info-light);
+      
+      mat-icon {
+        color: var(--bank-info);
+      }
+    }
+    
+    &::before {
+      background: var(--bank-info);
+    }
+  }
+}
+
+// Enhanced Empty States
+.no-data {
+  text-align: center;
+  padding: 80px 32px;
+  background: var(--bank-white);
+  border-radius: var(--bank-radius-md);
+  border: 2px dashed var(--bank-gray-300);
+  animation: fadeInUp 0.5s ease-out;
+  
+  &::before {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 24px;
+    background: var(--bank-gray-100);
+    border-radius: 50%;
+    position: relative;
+    animation: pulse 2s ease-in-out infinite;
+    
+    &::after {
+      content: '📋';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 40px;
+    }
+  }
+  
+  h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--bank-gray-800);
+    margin-bottom: 12px;
+  }
+  
+  p {
+    color: var(--bank-gray-600);
+    font-size: 14px;
+    margin-bottom: 24px;
+    line-height: 1.6;
+  }
+  
+  button {
+    margin-top: 8px;
+    animation: fadeInUp 0.6s ease-out;
+  }
+  
+  // Different icons for different contexts
+  &.no-clients::before::after {
+    content: '🏢';
+  }
+  
+  &.no-users::before::after {
+    content: '👥';
+  }
+  
+  &.no-requests::before::after {
+    content: '📄';
+  }
+}
+
+// Accessibility Improvements
+*:focus-visible {
+  outline: 2px solid var(--bank-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--bank-primary);
+  outline-offset: 2px;
+}
+
+// Skip to main content link for accessibility
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--bank-primary);
+  color: white;
+  padding: 8px;
+  text-decoration: none;
+  z-index: 10000;
+  
+  &:focus {
+    top: 0;
+  }
+}
+
+// Screen reader only class
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+// Responsive improvements
+@media (max-width: 768px) {
+  mat-card-content {
+    padding: 20px !important;
+  }
+  
+  mat-card-header {
+    padding: 20px 20px 16px 20px !important;
+    
+    mat-card-title {
+      font-size: 20px;
+    }
+  }
+  
+  .actions-bar {
+    flex-direction: column;
+    padding: 20px !important;
+    gap: 12px;
+    
+    button {
+      width: 100%;
+    }
+  }
+  
+  .page-header {
+    h1 {
+      font-size: 24px;
+    }
+  }
+  
+  .sidenav {
+    width: 240px !important;
+  }
+  
+  mat-toolbar {
+    padding: 0 16px !important;
+    
+    .toolbar-brand span {
+      font-size: 16px;
+    }
+    
+    .user-info {
+      display: none;
+    }
+  }
+  
+  .mat-mdc-table {
+    font-size: 12px;
+    
+    th, td {
+      padding: 12px 16px !important;
+    }
+  }
+  
+  .no-data {
+    padding: 60px 20px;
+    
+    &::before {
+      width: 60px;
+      height: 60px;
+      
+      &::after {
+        font-size: 30px;
+      }
+    }
+  }
+}
+
+// Print styles
+@media print {
+  mat-toolbar,
+  mat-sidenav,
+  .actions-bar,
+  button {
+    display: none !important;
+  }
+  
+  mat-card {
+    box-shadow: none !important;
+    border: 1px solid #e2e8f0 !important;
+  }
+}
+
